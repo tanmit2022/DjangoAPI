@@ -145,8 +145,8 @@ REST_FRAMEWORK = {
 from datetime import timedelta
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),   # short-lived access tokens
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),     # refresh tokens for re-authentication
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=1),   # short-lived access tokens
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),     # refresh tokens for re-authentication
     'ROTATE_REFRESH_TOKENS': True,                   # rotate refresh tokens for extra security
     'BLACKLIST_AFTER_ROTATION': True,                # prevent reuse of old refresh tokens
     'AUTH_HEADER_TYPES': ('Bearer',),

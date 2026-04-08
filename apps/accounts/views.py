@@ -280,7 +280,7 @@ def reset_password(request):
         new_password = serializer.validated_data['new_password']
 
         if reset_codes.get(phone) != code:
-            return Response({"message": "Invalid reset code","success":"false"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"message": "Invalid reset code","success":"false"}, status=status.HTTP_200_OK)
 
         try:
             User = get_user_model()
@@ -290,11 +290,11 @@ def reset_password(request):
 
         user.set_password(new_password)
         user.save()
-        reset_codes.pop(phone, None)  # clear code
-        return Response({"message": "Password reset successful!","success":"true","code": code}, status=status.HTTP_200_OK)
+
+        return Response({"message": "Password reset successful!","success":"true",}, status=status.HTTP_200_OK)
 
     error_str = next(iter(serializer.errors.values()))[0]
-    return Response({"message": error_str,"success":"false"}, status=status.HTTP_400_BAD_REQUEST)
+    return Response({"message": error_str,"success":"false"}, status=status.HTTP_200_OK)
 
 
 # Temporary store for OTPs (use DB or cache in production)
